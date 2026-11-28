@@ -248,17 +248,4 @@ sio.wait()
 # 사망 상태에서 실패 한건대 recover.png를 클릭 한 후 너무 짧은 주기 후 바로 던전 진입을 해서 그런가?
 # 이건 원인이 부활하기 하고 한 참 걸리는 때가 있음. 임시로 딜레이를 더 주고 확실하게는 부활 됬는지 이미지 체크하자. 임시로 딜레이 7초줌
 
-# 문제 2. 
-# 이동 체크 실패 뜨고 사냥터 포탈에 멈춤
-# 아래 코드 부분에서 템플릿 매칭이 되지 않음. 왜지? 아직 chk.png가 뜨기 전이라서? 아니면 떳는대도 실패 했나?
-#  match_list=["chk.png"]
-  # success, match_data=img_search_utils.img_matchTemplate(match_list, 1669, 0, 229, 180)
-  # if not success:
-  #   return False, {"message": "이동 체크 실패"}
-  # time.sleep(2)
-
-# 문제 3.
-# death.png가 체크 되서 recover가 실행 됬는대 이게 실패 할 일이 뭐가 있지?
-# 화면은 부활하기 상태에서 부활하기가 안눌린 상태였음.
-# 결국 이것도 실행 했는대 마우스 클릭이 씹힌걸까?
 
