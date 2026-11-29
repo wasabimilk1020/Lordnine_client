@@ -39,4 +39,4 @@ def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
   message = f"{btn_name}, {hunting_status} 완료"
   
   sio.emit("logEvent", [message, character_name, STATUS_MSG])
-  return True, message
+  return True, hunting_status

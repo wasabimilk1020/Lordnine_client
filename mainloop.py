@@ -9,6 +9,7 @@ import copy
 import logging
 from itertools import count
 from log_context import set_context, clear_context
+import button_func
 
 ERR_MSG = 0
 STATUS_MSG = 1
@@ -70,11 +71,47 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         message = data["message"]
 
         if action == "sleep":
-          sleep_success, _ = go_to_sleep_and_huntingChk(
+          sleep_success, hunting_status = go_to_sleep_and_huntingChk(
             btn_name, character_name, sio
           )
-          result = "SUCCESS" if sleep_success else "SLEEP_FAILED"
-
+        
+          if not sleep_success:
+            result = "SLEEP_FAILED"
+            continue
+          
+          if hunting_status == "rest":
+            # 절전 해제 및 사망 체크
+            success, message = waking_from_sleep_and_deathChk(sleep_time=2)
+            if not success:
+              result = "WAKE_FAILED"
+              sio.emit("logEvent", [message, character_name, ERR_MSG])
+              continue
+            
+            # 일반 사냥 복구
+            success, recovery_data = button_func.normalHunting(
+              sio, func_data, btn_name, character_name, handle
+            )
+        
+            if not success:
+              result = "ROUTINE_FAILED"
+              sio.emit("logEvent", [recovery_data["message"], character_name, ERR_MSG])
+              continue
+            
+            # 다시 절전모드 진입
+            sleep_success, hunting_status = go_to_sleep_and_huntingChk(
+              btn_name, character_name, sio
+            )
+        
+            if not sleep_success:
+              result = "SLEEP_FAILED"
+              continue
+            
+            if hunting_status != "hunting":
+              result = "ROUTINE_FAILED"
+              sio.emit("logEvent", ["사냥 복구 실패", character_name, ERR_MSG])
+              continue
+            
+          result = "SUCCESS"
         elif action == "status":
           sio.emit("logEvent", [f"{message} 완료", character_name, STATUS_MSG])
           result = "SUCCESS"

@@ -112,18 +112,8 @@ def move_on_map(x, y, width=3, height=3, delay=1, move_max_checks=50, move_check
     "move_on_map", "ACTION", "CLICK_REQUESTED",
     x=x, y=y, width=width, height=height
   )
+
   randClick(x, y, width, height, delay)
-
-  success, match_data = img_search_utils.img_matchTemplate(["map_clicked.png"], x-50, y-50, 100, 100, confidence=0.50) #좌표 클릭 확인
-  print("좌표 클릭:", match_data)
-  if not success:
-    return False, "좌표 클릭 실패"
-
-  title, score, location = match_data
-  log_event(
-    "move_on_map", "CLICK_VERIFY", "FOUND",
-    image=title, score=round(float(score), 3), location=location
-  )
 
   # ===== 지도 닫기 =====
   log_event("move_on_map", "CLOSE_ATTEMPT", attempt=1)
@@ -172,11 +162,15 @@ def move_on_map(x, y, width=3, height=3, delay=1, move_max_checks=50, move_check
   else:
     return False, "지도 닫기 실패"
 
-  # ===== 자동 이동 완료 대기 =====
-  return wait_auto_move(max_checks=move_max_checks, check_delay=move_check_delay)
+  # ===== 자동 이동 시작 및 완료 확인 =====
+  return wait_auto_move(
+    max_checks=move_max_checks,
+    check_delay=move_check_delay,
+    require_start=True
+  )
 
 @trace_step
-def wait_auto_move(max_checks=50, check_delay=1):
+def wait_auto_move(max_checks=50, check_delay=1, require_start=False):
   if not isinstance(max_checks, int) or isinstance(max_checks, bool) or max_checks <= 0:
     raise ValueError("max_checks는 양의 정수여야 함")
 
@@ -187,7 +181,8 @@ def wait_auto_move(max_checks=50, check_delay=1):
     "auto_move_wait", "WAIT_START",
     image="auto_move_chk.png",
     max_checks=max_checks,
-    check_delay=check_delay
+    check_delay=check_delay,
+    require_start=require_start
   )
 
   for i in range(max_checks):
@@ -200,10 +195,32 @@ def wait_auto_move(max_checks=50, check_delay=1):
     )
 
     if not success:
-      log_event("auto_move_wait", "WAIT_END", "NOT_FOUND", checks=i + 1)
+      # 첫 번째 검사에서 자동 이동 미검출
+      if require_start and i == 0:
+        log_event(
+          "auto_move_wait", "WAIT_END",
+          "MOVE_NOT_STARTED", checks=i + 1
+        )
+        return False, "좌표 클릭 실패"
+
+      # 자동 이동 완료
+      log_event(
+        "auto_move_wait", "WAIT_END",
+        "NOT_FOUND", checks=i + 1
+      )
       return True, "자동 이동 완료"
 
-  log_event("auto_move_wait", "WAIT_END", "LIMIT_REACHED", checks=max_checks)
+    # 최초 자동 이동 상태 확인
+    if i == 0:
+      log_event(
+        "auto_move_wait", "STATE",
+        "MOVE_STARTED", checks=i + 1
+      )
+
+  log_event(
+    "auto_move_wait", "WAIT_END",
+    "LIMIT_REACHED", checks=max_checks
+  )
   return False, "자동 이동 완료 확인 실패 (최대 검사 횟수 초과)"
 
 
