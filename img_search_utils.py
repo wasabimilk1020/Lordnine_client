@@ -206,9 +206,9 @@ def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리
   
   # 1. 그레이스케일
   gray = cv2.cvtColor(template_image, cv2.COLOR_BGR2GRAY)
-  # # 2. 대비 향상 (CLAHE)
-  # clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-  # contrast = clahe.apply(gray)
+  # 2. 대비 향상 (CLAHE)
+  clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+  contrast = clahe.apply(gray)
   # # 3. 샤프닝
   # kernel = np.array([[0, -1, 0],
   #                    [-1, 5, -1],
@@ -220,7 +220,7 @@ def preprocess_image(temp_imgTitle, output_path):  #이미지 전처리
   # #     cv2.THRESH_BINARY + cv2.THRESH_OTSU
   # # )
   # # 저장
-  cv2.imwrite(output_path, gray)
+  cv2.imwrite(output_path, contrast)
   log_event("preprocess_image", "END", "COMPLETED", path=output_path)
 
 
@@ -247,7 +247,8 @@ def img_matchTemplate(temp_img_list, x, y, width, height, confidence=0.75, chk_c
       kernel = np.array([[0, -1, 0],
                          [-1, 5, -1],
                          [0, -1, 0]])
-      processed_img = cv2.filter2D(contrast, -1, kernel)
+      # processed_img = cv2.filter2D(contrast, -1, kernel)
+      processed_img=contrast
 
     # 템플릿 검색
     for title in temp_img_list:
