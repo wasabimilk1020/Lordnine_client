@@ -4,7 +4,7 @@ from serial_comm import *
 import re
 import check_hunting
 from waking_from_sleep import *
-from go_to_sleep import *
+# from go_to_sleep import *
 import win32gui
 import win32con
 from log_context import trace_step, log_event
