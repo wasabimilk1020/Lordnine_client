@@ -741,6 +741,7 @@ def quests(sio, data, btn_name, character_name, handle):
         )
 
         if quests_cnt == 10:
+          img_search_utils.caputure_image(name, 1860, 928, sio) #name, x, y, sio  (여기 실제로는 진짜 10개가 됬는지 확인하는걸 넣어야함)
           escKey()
           return True, {
             "action": "sleep",
