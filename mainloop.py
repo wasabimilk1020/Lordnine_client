@@ -79,7 +79,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
             result = "SLEEP_FAILED"
             continue
           
-          if hunting_status == "rest":
+          if hunting_status == "rest" and btn_name != "라탄":
             # 절전 해제 및 사망 체크
             success, message = waking_from_sleep_and_deathChk(sleep_time=2)
             if not success:
