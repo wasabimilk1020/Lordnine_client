@@ -717,7 +717,7 @@ def quests(sio, data, btn_name, character_name, handle):
     # 현재 목록에 없으면 아래쪽 검색
     if not success:
       randClick(660,250,20,20,1)  #휠 위치 지정
-      wheel_val=-random_position(1, 5)  #아래로 스크롤 음수
+      wheel_val=-random_position(2, 6)  #아래로 스크롤 음수
       serial_comm.mouseWheel(wheel_val, delay=0) 
 
       success, _ = img_search_utils.searchImg(
