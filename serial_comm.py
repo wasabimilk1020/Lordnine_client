@@ -199,3 +199,14 @@ def winKey_1():
 
 def spaceKey():
   return execute_command('12')
+
+# 마우스 휠 (명령 13)
+def mouseWheel(amount, delay=0):
+  if not isinstance(amount, int) or isinstance(amount, bool):
+    raise ValueError("amount는 정수여야 함")
+
+  if not -127 <= amount <= 127:
+    raise ValueError("amount는 -127~127 범위여야 함")
+
+  val = f'13!{amount}'
+  return execute_command(val, delay)

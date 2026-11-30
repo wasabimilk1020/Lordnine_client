@@ -690,6 +690,90 @@ def astra_off(sio, data, btn_name, character_name, handle):
 
   return True, {"action": "sleep", "message": "message:None"}
 
+@trace_step
+def quests(sio, data, btn_name, character_name, handle):
+  coord = data
+  delay = data[4]
+  name = character_name
+
+  keyboard('q')  # 임무
+
+  success, _ = img_search_utils.searchImg(
+    'quest_region.png', beforeDelay=1, afterDelay=1,
+    _region=(0, 90, 297, 850)
+  )
+  if not success:
+    return False, {"message": "퀘스트 지역 실패"}
+
+  quests_cnt = 0
+  refresh_cnt = 0
+
+  for i in range(20):
+    success, _ = img_search_utils.searchImg(
+      'time_piece.png', beforeDelay=1, afterDelay=1,
+      _region=(312, 90, 281, 850)
+    )
+
+    # 현재 목록에 없으면 아래쪽 검색
+    if not success:
+      randClick(660,250,20,20,1)  #휠 위치 지정
+      wheel_val=-random_position(1, 5)  #아래로 스크롤 음수
+      mouseWheel(wheel_val, delay=0) 
+
+      success, _ = img_search_utils.searchImg(
+        'time_piece.png', beforeDelay=1, afterDelay=1, chkCnt=3,
+        _region=(312, 90, 281, 850)
+      )
+
+    # 퀘스트 발견 시 수락
+    if success:
+      success, _ = img_search_utils.searchImg(
+        'quest_accept.png', beforeDelay=1, afterDelay=1, chkCnt=3,
+        _region=(1676, 878, 244, 202)
+      )
+
+      if success:
+        quests_cnt += 1
+
+        log_event(
+          "quests", "ACCEPT", "CLICK_COMPLETED",
+          quests_cnt=quests_cnt, refresh_cnt=refresh_cnt
+        )
+
+        if quests_cnt == 10:
+          escKey()
+          return True, {
+            "action": "sleep",
+            "message": "임무 수락 완료"
+          }
+
+        continue
+
+    # 퀘스트 미발견 또는 수락 버튼 미발견
+    if refresh_cnt >= 10:
+      break
+
+    randClick(205, 915, 10, 10, 0)  # 임무 갱신
+    success, _ = img_search_utils.searchImg(
+            'quest_confirm.png', beforeDelay=1, afterDelay=1,
+            _region=(970, 548, 245, 229)
+          )
+    if not success:
+      False, {"message": "갱신 실패"
+  }
+    refresh_cnt += 1
+
+    log_event(
+      "quests", "REFRESH", "CLICK_COMPLETED",
+      quests_cnt=quests_cnt, refresh_cnt=refresh_cnt
+    )
+
+  return False, {
+    "message": f"임무 수락 부족 ({quests_cnt}/10), 갱신 {refresh_cnt}/10"
+  }
+
+
+
 # #데일리 출석 루틴
 # def daily(sio, data,btn_name, character_name, handle):
 #   coord=data

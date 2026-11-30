@@ -9,6 +9,7 @@ STATUS_MSG = 1
 
 @trace_step
 def go_to_sleep_and_huntingChk(btn_name, character_name, sio):
+  time.sleep(1)
   serial_comm.keyboard('g')
 
   # 절전모드 진입 확인
