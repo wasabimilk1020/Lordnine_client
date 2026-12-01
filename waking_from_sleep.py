@@ -5,7 +5,7 @@ from log_context import trace_step, log_event
 
 @trace_step
 def waking_from_sleep_and_deathChk(sleep_time):
-  success, _ =img_search_utils.searchImg('death.png', beforeDelay=0, afterDelay=0, chkCnt=2, _region=(770, 675, 400,200))
+  success, _ =img_search_utils.searchImg('death.png', beforeDelay=0, afterDelay=0, justChk=True, chkCnt=2, _region=(770, 675, 400,200))
 
   log_event("death_check", "END", "FOUND" if success else "NOT_FOUND", image="death.png")
 

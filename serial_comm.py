@@ -210,3 +210,11 @@ def mouseWheel(amount, delay=0):
 
   val = f'13!{amount}'
   return execute_command(val, delay)
+
+# 랜덤 마우스 이동 (명령 14)
+def randMove(xVal, yVal, xRange, yRange, delay=0):
+  randX = random_position(xVal, xRange)
+  randY = random_position(yVal, yRange)
+
+  val = f'14!{randX}!{randY}'
+  return execute_command(val, delay)
