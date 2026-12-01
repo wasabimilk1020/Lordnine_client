@@ -924,9 +924,9 @@ def morning(sio, data,btn_name, character_name, handle):
 
   
   success, _ = img_search_utils.searchImg('autoBuy.png', beforeDelay=0, afterDelay=1, chkCnt=15, justChk=True, _region=(75,845,350,200))
-  y = 290
+  y = 135
   if success:
-    for i in range(3):
+    for i in range(5):
       randClick(32, y, 10, 10, 1)
       img_search_utils.searchImg('autoBuy.png', beforeDelay=0, afterDelay=1, _region=(75,845,350,200))
       success, _ = img_search_utils.searchImg('good_confirm.png', beforeDelay=0, afterDelay=1, _region=(970,780,300,200))

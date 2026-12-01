@@ -13,7 +13,7 @@ int idx = 0;
 #define CLICK_HOLD_MS random(90, 120)
 #define KEY_HOLD_MS   random(90, 120)
 #define KEY_GAP_MS    random(10,15)
-#define WHELL_GAP_MS  random(40,60)
+#define WHEEL_GAP_MS  random(40,60)
 
 void setup() {
     Serial.begin(9600);
@@ -276,7 +276,7 @@ void handleCommand() {
 
         for (int i = 0; i < abs(wheel); i++) {
             Mouse.move(0, 0, direction);
-            delay(WHELL_GAP_MS);
+            delay(WHEEL_GAP_MS);
         }
 
         sendAck();
