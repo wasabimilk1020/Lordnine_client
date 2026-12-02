@@ -332,7 +332,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     #   keyboard("1")
     #   time.sleep(2)
 
-    success, _ = img_search_utils.searchImg('darkDun.png', beforeDelay=1, afterDelay=1, _region=(122, 481, 289, 251))
+    success, _ = img_search_utils.searchImg('darkDun.png', beforeDelay=1, afterDelay=1, _region=(10, 160, 500, 800))
     if not success:
       return False, {"message": "어둠의숲 클릭 실패"}
 
@@ -362,7 +362,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     #   keyboard("1")
     #   time.sleep(2)
 
-    success, _ = img_search_utils.searchImg('destroyDun.png', beforeDelay=1, afterDelay=1, _region=(114, 683, 347, 253))
+    success, _ = img_search_utils.searchImg('destroyDun.png', beforeDelay=1, afterDelay=1, _region=(10, 160, 500, 800))
     if not success:
       return False, {"message": "타락한미궁 클릭 실패"}
 
@@ -393,7 +393,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     #   time.sleep(2)
 
     #여기 마우스 드래그로 아래로 내려주는 것 필요함
-    success, _ = img_search_utils.searchImg('trainDun.png', beforeDelay=1, afterDelay=1, _region=(85, 714, 359, 257))
+    success, _ = img_search_utils.searchImg('trainDun.png', beforeDelay=1, afterDelay=1, _region=(10, 160, 500, 800))
     if not success:
       return False, {"message": "수련의전당 클릭 실패"}
 
@@ -455,7 +455,7 @@ def dungeon(sio, data, btn_name, character_name, handle):
     time.sleep(3)
     randClick(240,425,10,10,0)  #층수 문제 때문에 일단 다른 던전 한 번 클릭
 
-    success, _ = img_search_utils.searchImg('eventDun.png', beforeDelay=1, afterDelay=1, _region=(125, 88, 314, 271))
+    success, _ = img_search_utils.searchImg('eventDun.png', beforeDelay=1, afterDelay=1, _region=(10, 160, 500, 800))
     if not success:
       return False, {"message": "이벤트던전 클릭 실패"}
 
