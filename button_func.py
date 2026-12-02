@@ -490,10 +490,7 @@ def world_boss(sio, data, btn_name, character_name, handle):
   charging=data[4]
   name=character_name
 
-  randClick(1845,60,10,10,1)  #메뉴 클릭
-  success, match_data=img_search_utils.searchImg('boss_menu.png', beforeDelay=0, afterDelay=1, _region=(1350, 120, 550, 680))
-  if not success:
-    return False, {"message": "보스 메뉴 실패"}
+  keyboard('/') #보스 일정
   
   success, match_data=img_search_utils.searchImg('boss_destroyer.png', beforeDelay=0, afterDelay=2, _region=(130, 6, 900, 226))
   if not success:
