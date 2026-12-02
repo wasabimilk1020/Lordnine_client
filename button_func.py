@@ -291,7 +291,7 @@ def normalHunting(sio, data, btn_name, character_name, handle):
   time.sleep(2)
 
   #지도 열고 이동
-  success, message = move_on_map(905, 445, 3, 3, 1)
+  success, message = move_on_map(905, 445, 0, 0, 1)
   if not success:
     return False, {"message": message}
 
