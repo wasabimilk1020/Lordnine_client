@@ -936,7 +936,7 @@ def morning(sio, data,btn_name, character_name, handle):
   escKey()
 
   #--룬 상인
-  success, _ =img_search_utils.searchImg('roon_store.png',beforeDelay=1, afterDelay=5, _region=(1500,660,420,300))
+  success, _ =img_search_utils.searchImg('roon_store.png',beforeDelay=1, afterDelay=5, _region=(1500,660,420,300), accuracy=0.75)
   if not success:
     return False, {"message": "룬 상인 실패"}
 
