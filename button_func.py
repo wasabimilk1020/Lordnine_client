@@ -271,11 +271,11 @@ def normalHunting(sio, data, btn_name, character_name, handle):
   if not success:
     return False, {"message": "즐겨찾기 실패"}
 
-  success, _ = img_search_utils.searchImg('hunting_place.png', beforeDelay=0, afterDelay=2, _region=(70,220,250,400))
+  success, _ = img_search_utils.searchImg('hunting_place.png', beforeDelay=0, afterDelay=2, _region=(34, 177, 313, 216))
   if not success:
     return False, {"message": "사냥터 클릭 실패"}
 
-  success, _ = img_search_utils.searchImg('hunting_portal.png', beforeDelay=0, afterDelay=1, _region=(1490,155,400,800))
+  success, _ = img_search_utils.searchImg('hunting_portal.png', beforeDelay=0, afterDelay=1, _region=(1448, 209, 363, 215))
   if not success:
     return False, {"message": "포탈 클릭 실패"}
 
@@ -291,7 +291,7 @@ def normalHunting(sio, data, btn_name, character_name, handle):
   time.sleep(2)
 
   #지도 열고 이동
-  success, message = move_on_map(835, 690, 3, 3, 1)
+  success, message = move_on_map(905, 445, 3, 3, 1)
   if not success:
     return False, {"message": message}
 
