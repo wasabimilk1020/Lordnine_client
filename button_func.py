@@ -797,6 +797,40 @@ def start_quests(sio, data, btn_name, character_name, handle):
     "action": "sleep",
     "message": "임무 시작 완료"
   }
+
+@trace_step
+def switch_char(sio, data, btn_name, character_name, handle):
+  coord = data
+  delay = data[4]
+  name = character_name
+
+  keyboard('b')
+  time.sleep(11)
+  keyboard('\\')
+  success, _ = img_search_utils.searchImg('click_start.png', beforeDelay=3, afterDelay=0, justChk=True, _region=(1526, 882, 286, 198))
+  if not success:
+    return False, {"message": "케릭 변경 실패"}
+
+  if btn_name=="부케릭":
+    randClick(190,435,20,20,2)
+  else:
+    randClick(190,340,20,20,3)
+    
+
+  success, _ = img_search_utils.searchImg('click_start.png', beforeDelay=0, afterDelay=5, _region=(1526, 882, 286, 198))
+  if not success:
+    return False, {"message": "케릭 클릭 실패"}
+  
+  match_list=["chk.png"]
+  success, match_data=img_search_utils.img_matchTemplate(match_list, 1669, 0, 229, 180)
+  if not success:
+    return False, {"message": "확인 실패"}
+  
+  return True, {
+      "action": "sleep",
+      "message": "케릭교환 완료"
+    }
+
 # #데일리 출석 루틴
 # def daily(sio, data,btn_name, character_name, handle):
 #   coord=data
@@ -938,7 +972,7 @@ def morning(sio, data,btn_name, character_name, handle):
     escKey()
     time.sleep(1)
 
-    keyboard('b') #귀환
+  keyboard('b') #귀환
 
   #--우호도 상인
   success, _ =img_search_utils.searchImg('good_store.png',beforeDelay=5, afterDelay=5, _region=(1500,660,420,300))
