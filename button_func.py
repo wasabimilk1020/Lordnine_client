@@ -694,60 +694,53 @@ def quests(sio, data, btn_name, character_name, handle):
   name = character_name
 
   keyboard('q')  # 임무
-
-  success, _ = img_search_utils.searchImg(
-    'quest_region.png', beforeDelay=1, afterDelay=1,
-    _region=(0, 90, 297, 850)
-  )
-  if not success:
-    return False, {"message": "퀘스트 지역 실패"}
+  if btn_name=="임무":
+    success, _ = img_search_utils.searchImg(
+      'quest_region.png', beforeDelay=1, afterDelay=1,
+      _region=(0, 437, 218, 228)
+    )
+    if not success:
+      return False, {"message": "퀘스트 지역 실패"}
+  else: #부임무
+    success, _ = img_search_utils.searchImg(
+      'quest_region_2.png', beforeDelay=1, afterDelay=1,
+      _region=(0, 139, 234, 228)
+    )
+    if not success:
+      return False, {"message": "퀘스트 지역 실패"}
 
   quests_cnt = 0
   refresh_cnt = 0
 
   for i in range(20):
-    success, _ = img_search_utils.searchImg(
-      'time_piece.png', beforeDelay=1, afterDelay=1,
-      _region=(312, 90, 281, 850)
+    success, coord_data = img_search_utils.searchImg(
+      'time_piece.png', beforeDelay=1, afterDelay=0, 
+      justChk=True, _region=(312, 90, 281, 850)
     )
 
-    # 현재 목록에 없으면 아래쪽 검색
-    if not success:
-      randMove(660,250,100,100,1)  #휠 위치 지정
-      wheel_val=-random_position(2, 6)  #아래로 스크롤 음수
-      serial_comm.mouseWheel(wheel_val, delay=0) 
-
-      success, _ = img_search_utils.searchImg(
-        'time_piece.png', beforeDelay=1, afterDelay=1, chkCnt=3,
-        _region=(312, 90, 281, 850)
-      )
-
-    # 퀘스트 발견 시 수락
+    # 퀘스트 발견 시 더블클릭
     if success:
-      success, _ = img_search_utils.searchImg(
-        'quest_accept.png', beforeDelay=1, afterDelay=1, chkCnt=3,
-        _region=(1676, 878, 244, 202)
+      x = coord_data[0] + coord_data[2] // 2
+      y = coord_data[1] + coord_data[3] // 2
+
+      for _ in range(2):
+        randClick(x, y, 0, 0, 0.3)
+
+      quests_cnt += 1
+      log_event(
+        "quests", "ACCEPT", "CLICK_COMPLETED",
+        quests_cnt=quests_cnt, refresh_cnt=refresh_cnt
       )
+      if quests_cnt == 10:
+        img_search_utils.caputure_image(name, 1860, 928, sio) #name, x, y, sio  (여기 실제로는 진짜 10개가 됬는지 확인하는걸 넣어야함)
+        escKey()
+        return True, {
+          "action": "sleep",
+          "message": "임무 수락 완료"
+        }
+      continue
 
-      if success:
-        quests_cnt += 1
-
-        log_event(
-          "quests", "ACCEPT", "CLICK_COMPLETED",
-          quests_cnt=quests_cnt, refresh_cnt=refresh_cnt
-        )
-
-        if quests_cnt == 10:
-          img_search_utils.caputure_image(name, 1860, 928, sio) #name, x, y, sio  (여기 실제로는 진짜 10개가 됬는지 확인하는걸 넣어야함)
-          escKey()
-          return True, {
-            "action": "sleep",
-            "message": "임무 수락 완료"
-          }
-
-        continue
-
-    # 퀘스트 미발견 또는 수락 버튼 미발견
+    # 퀘스트 미발견 시 갱신
     if refresh_cnt >= 10:
       break
 
@@ -757,8 +750,7 @@ def quests(sio, data, btn_name, character_name, handle):
             _region=(970, 548, 245, 229)
           )
     if not success:
-      False, {"message": "갱신 실패"
-  }
+      return False, {"message": "갱신 실패"}
     refresh_cnt += 1
 
     log_event(
@@ -898,21 +890,22 @@ def morning(sio, data,btn_name, character_name, handle):
     time.sleep(1)
 
   #--상점
-  keyboard('u') #상점
-  time.sleep(5)
-  success, _ =img_search_utils.searchImg('store_chk.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(357, 0, 432, 245))
-  if not success:
-    return False, {"message": "상점 진입 실패"} 
-  spaceKey()
-  time.sleep(2)
-  spaceKey()
-  time.sleep(2)
-  spaceKey()
-  time.sleep(5)
-  escKey()
-  time.sleep(1)
-  
-  keyboard('b') #귀환
+  if btn_name=="모닝":
+    keyboard('u') #상점
+    time.sleep(5)
+    success, _ =img_search_utils.searchImg('store_chk.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(357, 0, 432, 245))
+    if not success:
+      return False, {"message": "상점 진입 실패"} 
+    spaceKey()
+    time.sleep(2)
+    spaceKey()
+    time.sleep(2)
+    spaceKey()
+    time.sleep(5)
+    escKey()
+    time.sleep(1)
+    
+    keyboard('b') #귀환
 
   #--우호도 상인
   success, _ =img_search_utils.searchImg('good_store.png',beforeDelay=5, afterDelay=5, _region=(1500,660,420,300))

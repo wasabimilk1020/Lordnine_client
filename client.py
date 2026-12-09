@@ -117,6 +117,7 @@ button_mapping={
   "상아탑":button_func.dungeon,
   "이벤트던전":button_func.dungeon,
   "모닝":button_func.morning,
+  "부모닝":button_func.morning,
   "우편":button_func.postBox,
   "아이템분해":button_func.decomposeItem,
   "10M":button_func.ten_meter,
@@ -127,7 +128,8 @@ button_mapping={
   "포션":button_func.portions,
   "아스트라on":button_func.astra_on,
   "아스트라off":button_func.astra_off,
-  "임무":button_func.quests
+  "임무": button_func.quests,
+  "부임무": button_func.quests
 }
 
 @sio.event
