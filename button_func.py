@@ -714,8 +714,8 @@ def quests(sio, data, btn_name, character_name, handle):
 
   for i in range(20):
     success, coord_data = img_search_utils.searchImg(
-      'time_piece.png', beforeDelay=1, afterDelay=0, 
-      justChk=True, _region=(312, 90, 281, 850)
+      'time_piece.png', beforeDelay=1, afterDelay=0,
+      justChk=True, _region=(312, 100, 281, 430), chkCnt=2
     )
 
     # 퀘스트 발견 시 더블클릭
@@ -904,7 +904,7 @@ def morning(sio, data,btn_name, character_name, handle):
     time.sleep(5)
     escKey()
     time.sleep(1)
-    
+
     keyboard('b') #귀환
 
   #--우호도 상인
