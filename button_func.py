@@ -762,8 +762,41 @@ def quests(sio, data, btn_name, character_name, handle):
     "message": f"임무 수락 부족 ({quests_cnt}/10), 갱신 {refresh_cnt}/10"
   }
 
+@trace_step
+def start_quests(sio, data, btn_name, character_name, handle):
+  coord = data
+  delay = data[4]
+  name = character_name
 
+  keyboard('q')  # 임무
+  
+  success, _ = img_search_utils.searchImg(
+    'quest_region.png', beforeDelay=1, afterDelay=1,
+    _region=(0, 437, 218, 228)
+  )
+  if not success:
+    return False, {"message": "퀘스트 지역 실패"}
+  
+  randMove(660,250,100,100,1)  #휠 위치 지정
+  wheel_val=-random_position(2, 6)  #아래로 스크롤 음수
+  serial_comm.mouseWheel(wheel_val, delay=0) 
 
+  success, _ = img_search_utils.searchImg(
+    'time_piece.png', beforeDelay=1, afterDelay=0,
+    _region=(312, 100, 281, 430), chkCnt=2
+  )
+  if not success:
+    return False, {"message": "퀘스트 실패"}
+
+  randClick(1555,985,20,20,0.5) #빠른 이동
+  success, _ = img_search_utils.searchImg('confirm.png', beforeDelay=0, afterDelay=7, _region=(985,575,300,200))
+  if not success:
+    return False, {"message": "확인 실패"}
+  
+  return True, {
+    "action": "sleep",
+    "message": "임무 시작 완료"
+  }
 # #데일리 출석 루틴
 # def daily(sio, data,btn_name, character_name, handle):
 #   coord=data

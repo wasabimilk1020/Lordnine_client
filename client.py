@@ -129,7 +129,8 @@ button_mapping={
   "아스트라on":button_func.astra_on,
   "아스트라off":button_func.astra_off,
   "임무": button_func.quests,
-  "부임무": button_func.quests
+  "부임무": button_func.quests,
+  "임무시작":button_func.start_quests
 }
 
 @sio.event
