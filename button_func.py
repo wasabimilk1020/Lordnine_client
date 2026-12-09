@@ -805,7 +805,7 @@ def switch_char(sio, data, btn_name, character_name, handle):
   name = character_name
 
   keyboard('b')
-  time.sleep(11)
+  time.sleep(15)
   keyboard('\\')
   success, _ = img_search_utils.searchImg('click_start.png', beforeDelay=3, afterDelay=0, justChk=True, _region=(1526, 882, 286, 198))
   if not success:
