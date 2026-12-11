@@ -20,7 +20,7 @@ def waking_from_sleep_and_deathChk(sleep_time):
     serial_comm.keyboard('g') #절전모드 해제 
   
   if death_found: #죽어 있다는 뜻
-    recovery_found, _ = img_search_utils.searchImg('recover.png', beforeDelay=2, afterDelay=7, _region=(813, 718, 292, 231))
+    recovery_found, _ = img_search_utils.searchImg('recover.png', beforeDelay=2, afterDelay=7, _region=(813, 525, 292, 430))
     log_event('recovery_check', 'END', 'FOUND' if recovery_found else 'NOT_FOUND', image='recover.png')
     if not recovery_found:
       return False, "부활 이미지 검출 실패"
