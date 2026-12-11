@@ -995,26 +995,27 @@ def morning(sio, data,btn_name, character_name, handle):
   
   escKey()
 
+  if btn_name=="모닝":
   #--룬 상인
-  success, _ =img_search_utils.searchImg('roon_store.png',beforeDelay=1, afterDelay=5, _region=(1500,660,420,300), accuracy=0.75)
-  if not success:
-    return False, {"message": "룬 상인 실패"}
+    success, _ =img_search_utils.searchImg('roon_store.png',beforeDelay=1, afterDelay=5, _region=(1500,660,420,300), accuracy=0.75)
+    if not success:
+      return False, {"message": "룬 상인 실패"}
 
-  success, _ =img_search_utils.searchImg('roon.png',beforeDelay=0, afterDelay=1, chkCnt=10, _region=(85,115,300,300))
-  if not success:
-    return False, {"message": "룬 클릭 실패"}
+    success, _ =img_search_utils.searchImg('roon.png',beforeDelay=0, afterDelay=1, chkCnt=10, _region=(85,115,300,300))
+    if not success:
+      return False, {"message": "룬 클릭 실패"}
 
-  randClick(1110,595,5,5,1) #max
-  success, _ =img_search_utils.searchImg('buy.png', beforeDelay=0, afterDelay=1, _region=(970,745,300,200))
-  if not success:
-    return False, {"message": "룬 구매 실패"}
+    randClick(1110,595,5,5,1) #max
+    success, _ =img_search_utils.searchImg('buy.png', beforeDelay=0, afterDelay=1, _region=(970,745,300,200))
+    if not success:
+      return False, {"message": "룬 구매 실패"}
 
-  escKey()
-  time.sleep(1)
+    escKey()
+    time.sleep(1)
 
-  #모닝루틴 완료 후 사냥터 이동
-  result=normalHunting(sio, data, btn_name, character_name, handle)
-  return result
+    #모닝루틴 완료 후 사냥터 이동
+    result=normalHunting(sio, data, btn_name, character_name, handle)
+    return result
 
 
 def party_dun_entry(sio, data,btn_name, character_name, handle):
