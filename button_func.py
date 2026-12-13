@@ -1016,6 +1016,10 @@ def morning(sio, data,btn_name, character_name, handle):
     #모닝루틴 완료 후 사냥터 이동
     result=normalHunting(sio, data, btn_name, character_name, handle)
     return result
+  return True, {
+    "action": "sleep",
+    "message": "부모닝 완료"
+  }
 
 
 def party_dun_entry(sio, data,btn_name, character_name, handle):
