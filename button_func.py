@@ -941,38 +941,38 @@ def morning(sio, data,btn_name, character_name, handle):
   delay=data[4]
   name=character_name
 
-  # #--길드
-  # keyboard('.') #길드
-  # time.sleep(2)
-  # #화면 전화 의미 없는 것 하지 말고 길드 들어 갔을 때 나오는 문자를 이미지서치하자.
-  # randClick(910,585,10,10,2)  #화면 전환을 위한 클릭
-  # spaceKey()  #길드 기부
-  # success, _ =img_search_utils.searchImg('donation.png',beforeDelay=2, afterDelay=1, _region=(690,665,200,150))
-  # if not success:
-  #   return False, {"message": "기부 실패"}
-  # else: 
-  #   for i in range(5):
-  #     randClick(750,720,0,0,1)
-  #   escKey()
-  #   time.sleep(1)
-  #   escKey()
-  #   time.sleep(1)
+  #--길드
+  keyboard('.') #길드
+  time.sleep(2)
+  #화면 전화 의미 없는 것 하지 말고 길드 들어 갔을 때 나오는 문자를 이미지서치하자.
+  randClick(910,585,10,10,2)  #화면 전환을 위한 클릭
+  spaceKey()  #길드 기부
+  success, _ =img_search_utils.searchImg('donation.png',beforeDelay=2, afterDelay=1, _region=(690,665,200,150))
+  if not success:
+    return False, {"message": "기부 실패"}
+  else: 
+    for i in range(5):
+      randClick(750,720,0,0,1)
+    escKey()
+    time.sleep(1)
+    escKey()
+    time.sleep(1)
 
-  # #--상점
-  # if btn_name=="모닝":
-  #   keyboard('u') #상점
-  #   time.sleep(5)
-  #   success, _ =img_search_utils.searchImg('store_chk.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(357, 0, 432, 245))
-  #   if not success:
-  #     return False, {"message": "상점 진입 실패"} 
-  #   spaceKey()
-  #   time.sleep(2)
-  #   spaceKey()
-  #   time.sleep(2)
-  #   spaceKey()
-  #   time.sleep(5)
-  #   escKey()
-  #   time.sleep(1)
+  #--상점
+  if btn_name=="모닝":
+    keyboard('u') #상점
+    time.sleep(5)
+    success, _ =img_search_utils.searchImg('store_chk.png', beforeDelay=0, afterDelay=0, justChk=True, _region=(357, 0, 432, 245))
+    if not success:
+      return False, {"message": "상점 진입 실패"} 
+    spaceKey()
+    time.sleep(2)
+    spaceKey()
+    time.sleep(2)
+    spaceKey()
+    time.sleep(5)
+    escKey()
+    time.sleep(1)
 
   keyboard('b') #귀환
 
