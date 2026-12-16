@@ -267,7 +267,7 @@ def normalHunting(sio, data, btn_name, character_name, handle):
   time.sleep(2)
   keyboard('m') #지도
 
-  success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=2, afterDelay=1, _region=(0,820,100,150))
+  success, _ = img_search_utils.searchImg('favorite.png', beforeDelay=2, afterDelay=1, _region=(0,700,100,200))
   if not success:
     return False, {"message": "즐겨찾기 실패"}
 
