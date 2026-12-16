@@ -490,6 +490,8 @@ def world_boss(sio, data, btn_name, character_name, handle):
   charging=data[4]
   name=character_name
 
+  keyboard('y') #스캔
+  time.sleep(0.5)
   keyboard('/') #보스 일정
   
   success, match_data=img_search_utils.searchImg('boss_destroyer.png', beforeDelay=0, afterDelay=2, _region=(130, 6, 900, 226))
