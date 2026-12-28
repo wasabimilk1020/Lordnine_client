@@ -118,12 +118,10 @@ button_mapping={
   "이벤트던전":button_func.dungeon,
   "모닝":button_func.morning,
   "부모닝":button_func.morning,
-  "우편":button_func.postBox,
   "아이템분해":button_func.decomposeItem,
   "10M":button_func.ten_meter,
   "제한없음":button_func.unlimit,
   "다이아":button_func.showDiamond, 
-  "창정렬":button_func.move_window,
   "라탄":button_func.world_boss,
   "포션":button_func.portions,
   "아스트라on":button_func.astra_on,
@@ -136,34 +134,48 @@ button_mapping={
 
 }
 
+def reject_command(button_name, id_handle, message):
+  logging.warning("%s: %s", button_name, message)
+  try:
+    for character_name, _ in id_handle:
+      sio.emit("logEvent", [message, character_name, 0])
+      sio.emit("execution_result", {
+        "button_name": button_name,
+        "character_name": str(character_name),
+        "result": "INVALID_DATA",
+        "message": message
+      })
+  finally:
+    sio.emit("task_finished", button_name)
+
+
 @sio.event
-def button_schedule(data):  #data={"버튼이름":[데이터],"character_list":{"아이디1":핸들 값1,"아이디2":핸들 값2}}
-  #global 변수 character_list
-
-  # character_list를 제외한 키가 버튼 이름
-  button_name = next((key for key in data if key != "character_list"), None)
-
-  if button_name is None:
-      print("버튼 이름 없음")
-      return
-  
-  func_data = data[button_name]
-  if len(func_data) != 5:
-    print("데이터 개수 오류")
+def button_schedule(data):
+  if not isinstance(data, dict):
+    logging.error("잘못된 버튼 요청: %r", data)
     return
-  
-  # 대상 캐릭터 목록
-  selected = data.get("character_list", {})
-  if selected == {}:
-      id_handle = list(character_list.items())
-  else:
-      id_handle = list(selected.items())
 
-  # 버튼에 해당하는 함수 가져오기
-  print("버튼이름:", button_name)
-  btn_func = button_mapping[button_name]
-  # mainLoop 호출을 큐에 추가
-  task_queue.put((mainLoop, (sio, btn_func, func_data, id_handle, button_name)))
+  button_name = next((key for key in data if key != "character_list"), None)
+  if button_name is None:
+    logging.error("버튼 이름 없음")
+    return
+
+  func_data = data[button_name]
+  selected = data.get("character_list", {})
+  if not isinstance(selected, dict):
+    task_queue.put((reject_command, (button_name, [], "잘못된 캐릭터 목록")))
+    return
+
+  id_handle = list((selected or character_list).items())
+  btn_func = button_mapping.get(button_name)
+  if btn_func is None:
+    task_queue.put((reject_command, (button_name, id_handle, f"미지원 버튼: {button_name}")))
+  elif not isinstance(func_data, list) or len(func_data) != 5:
+    task_queue.put((reject_command, (button_name, id_handle, "데이터 개수 오류")))
+  else:
+    print("버튼이름:", button_name)
+    task_queue.put((mainLoop, (sio, btn_func, func_data, id_handle, button_name)))
+
 
 @sio.event
 def recvImage(data):
@@ -203,7 +215,7 @@ cfg=utils.load_json("client_config.json","config_json")
 server_url = cfg["server_url"]
 computer_id = cfg["computer_id"]
 
-sio.connect(f"{server_url}?computer_id={computer_id}")
+sio.connect(f"{server_url}?computer_id={computer_id}", wait_timeout=10)
 
 sio.wait()
 

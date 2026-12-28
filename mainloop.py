@@ -28,22 +28,24 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         run_id, character_name, handle, btn_name
       )
 
-      if not win32gui.IsWindow(handle):
-        print("핸들 없음", handle)
-        sio.emit("logEvent", ["윈도우 없음", character_name, ERR_MSG])
-        logging.warning("run=%s event=END result=INVALID_WINDOW", run_id)
-        clear_context()
-        continue
-
       result = "UNKNOWN"
+      history_message = ""
 
       try:
+        if not win32gui.IsWindow(handle):
+          result = "INVALID_WINDOW"
+          history_message = "윈도우 없음"
+          print("핸들 없음", handle)
+          sio.emit("logEvent", [history_message, character_name, ERR_MSG])
+          continue
+
         sio.emit("logEvent", [f"{btn_name} 시작", character_name, STATUS_MSG])
 
         # 윈도우 앞으로 가져오기
         success, message = img_search_utils.getWindow(handle)
         if not success:
           result = "WINDOW_ACTIVATION_FAILED"
+          history_message = str(message)
           sio.emit("logEvent", [message, character_name, ERR_MSG])
           continue
 
@@ -52,6 +54,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           success, message = waking_from_sleep_and_deathChk(sleep_time=2)
           if not success:
             result = "WAKE_FAILED"
+            history_message = str(message)
             sio.emit("logEvent", [message, character_name, ERR_MSG])
             continue
 
@@ -63,12 +66,14 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         # 루틴 실패
         if not success:
           result = "ROUTINE_FAILED"
+          history_message = str(data["message"])
           sio.emit("logEvent", [data["message"], character_name, ERR_MSG])
           continue
 
         # 절전 모드 및 성공 이후의 처리
         action = data["action"]
         message = data["message"]
+        history_message = str(message)
 
         if action == "sleep":
           sleep_success, hunting_status = go_to_sleep_and_huntingChk(
@@ -77,6 +82,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         
           if not sleep_success:
             result = "SLEEP_FAILED"
+            history_message = str(hunting_status)
             continue
           
           if hunting_status == "rest" and btn_name not in ("라탄", "부케릭", "본케릭", "부임무"):
@@ -84,6 +90,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
             success, message = waking_from_sleep_and_deathChk(sleep_time=2)
             if not success:
               result = "WAKE_FAILED"
+              history_message = str(message)
               sio.emit("logEvent", [message, character_name, ERR_MSG])
               continue
             
@@ -94,6 +101,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         
             if not success:
               result = "ROUTINE_FAILED"
+              history_message = str(recovery_data["message"])
               sio.emit("logEvent", [recovery_data["message"], character_name, ERR_MSG])
               continue
             
@@ -104,14 +112,17 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
         
             if not sleep_success:
               result = "SLEEP_FAILED"
+              history_message = str(hunting_status)
               continue
             
             if hunting_status != "hunting":
               result = "ROUTINE_FAILED"
+              history_message = "사냥 복구 실패"
               sio.emit("logEvent", ["사냥 복구 실패", character_name, ERR_MSG])
               continue
             
           result = "SUCCESS"
+          history_message = f"{btn_name}, {hunting_status} 완료"
         elif action == "status":
           sio.emit("logEvent", [f"{message} 완료", character_name, STATUS_MSG])
           result = "SUCCESS"
@@ -124,6 +135,7 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
 
       except Exception as e:
         result = "EXCEPTION"
+        history_message = str(e)
         logging.exception(
           "run=%s char=%s routine=%s event=ERROR",
           run_id, character_name, btn_name
@@ -141,6 +153,16 @@ def mainLoop(sio, btn_func, func_data, id_handle, btn_name):
           "EXCEPTION"
         ):
           img_search_utils.capture_failure(character_name, run_id)
+
+        try:
+          sio.emit("execution_result", {
+            "button_name": btn_name,
+            "character_name": str(character_name),
+            "result": result,
+            "message": history_message
+          })
+        except Exception:
+          logging.exception("실행 이력 전송 실패: %s / %s", btn_name, character_name)
 
         logging.info("run=%s event=END result=%s", run_id, result)
         clear_context()
